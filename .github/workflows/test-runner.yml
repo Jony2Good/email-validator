@@ -1,0 +1,19 @@
+name: Runner Test
+
+# Указываем событие, при котором будет запускаться этот workflow (пуш в любую ветку)
+on: [push]
+
+jobs:
+  test-connection:
+    # Важно: указываем теги нашего локального раннера, чтобы GitHub не отправил задачу в свое облако
+    runs-on: [self-hosted, docker]
+    
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Say Hello
+        run: echo "Hello World! Раннер успешно принял задачу."
+
+      - name: Check Docker Access
+        run: docker ps
