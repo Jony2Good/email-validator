@@ -4,16 +4,13 @@ name: Runner Test
 on: [push]
 
 jobs:
-  test-connection:
-    # Важно: указываем теги нашего локального раннера, чтобы GitHub не отправил задачу в свое облако
+  build-image:   
     runs-on: [self-hosted, docker]
     
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Say Hello
-        run: echo "Hello World! Раннер успешно принял задачу."
-
-      - name: Check Docker Access
-        run: docker ps
+      - name: Build Docker Compose
+        run: | 
+          docker compose \ -f docker-compose.prod.yml \  build

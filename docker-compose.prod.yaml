@@ -63,7 +63,7 @@ services:
       POSTGRES_USER: ${DB_USERNAME}
       POSTGRES_PASSWORD: ${DB_PASSWORD}
     volumes:
-      - ./tmp/postgresql/data:/var/lib/postgresql/data
+      - postgres-data:/var/lib/postgresql/data
       - ./init-db:/docker-entrypoint-initdb.d  
     healthcheck:   
       test: ["CMD-SHELL", "pg_isready -U ${DB_USERNAME} -d ${DB_DATABASE}"]
@@ -119,3 +119,6 @@ services:
 networks:
   front:
     driver: bridge
+
+volumes:
+  postgres-data:
