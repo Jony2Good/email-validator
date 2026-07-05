@@ -8,6 +8,8 @@ jobs:
     runs-on: [self-hosted, docker]
     
     steps:
+      - uses: actions/checkout@v4
+
       - name: Build containers
         run: docker compose -f docker-compose.prod.yml build
 
