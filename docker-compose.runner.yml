@@ -6,7 +6,7 @@ services:
     environment:
       - REPO_URL=https://github.com/Jony2Good/email-validator
       - RUNNER_NAME=local-docker-runner
-      - RUNNER_TOKEN=AV5ELDX5KTNRMTTSCANYJ7LKJJLA6
+      - RUNNER_TOKEN=AV5ELDTS3P3SPSH2TKEUA7LKKJNU2
       - LABELS=self-hosted,docker
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
