@@ -72,8 +72,15 @@ jobs:
     timeout-minutes: 20
 
     steps:
+      - name: Checkout Infrastructure
+        uses: actions/checkout@v4
+        with:
+          repository: Jony2Good/app-infrastructure
+          path: app-infrastructure
+
       - name: Run Zero Downtime Deployment
         run: |       
           export IMAGE_TAG=${{ needs.build.outputs.image_tag }}
-          export DEPLOY_DIR=/app/deploy                   
+          export DEPLOY_DIR=${{ github.workspace }}/app-infrastructure
+          cp /app/deploy/.env $DEPLOY_DIR/.env || echo "ВНИМАНИЕ: Файл .env не найден! Контейнеры могут не запуститься."               
           bash $DEPLOY_DIR/scripts/deploy.sh
